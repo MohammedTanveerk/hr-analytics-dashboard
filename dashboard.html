@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HR Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>HR Analytics Dashboard</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Employees</h3>
+            <p id="totalEmp">0</p>
+        </div>
+        <div class="card">
+            <h3>Avg Salary</h3>
+            <p id="avgSalary">0</p>
+        </div>
+        <div class="card">
+            <h3>Attrition %</h3>
+            <p id="attritionRate">0%</p>
+        </div>
+    </div>
+
+    <div class="charts">
+        <div class="chart-box">
+            <canvas id="barChart"></canvas>
+        </div>
+        <div class="chart-box">
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+
+    <!-- INSIGHTS -->
+    <h2>Insights</h2>
+    <div id="insights"></div>
+
+    <!-- ALERTS -->
+    <h2>Alerts</h2>
+    <div id="alerts"></div>
+
+    <h2>Upload HR Dataset (CSV)</h2>
+    <input type="file" accept=".csv" onchange="loadDataset(event)">
+
+    <h2>Add Employee</h2>
+    <div class="form">
+        <input id="name" placeholder="Name">
+        <input id="age" placeholder="Age">
+        <input id="dept" placeholder="Department">
+        <input id="salary" placeholder="Salary">
+        <input id="satisfaction" placeholder="Satisfaction">
+        <input id="performance" placeholder="Performance">
+        <button onclick="addEmployee()">Add</button>
+    </div>
+
+    <input id="search" placeholder="Search employee..." onkeyup="searchEmployee()">
+
+    <div id="employeeList"></div>
+
+    <h2>Attrition Prediction</h2>
+    <input id="p_salary" placeholder="Salary">
+    <input id="p_sat" placeholder="Satisfaction">
+    <button onclick="predict()">Predict</button>
+    <p id="result"></p>
+
+    <h3>At Risk Employees</h3>
+    <div id="riskList"></div>
+
+    <button onclick="exportData()">Download Report</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
